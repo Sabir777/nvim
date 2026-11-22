@@ -30,8 +30,9 @@ o.scrolloff = 5
 -- Подсветка строки с курсором
 o.cursorline = true
 
--- Ширина строки
-o.textwidth = 120
+-- Ширина строки: 0 = не auto-переносить на новую строку при наборе.
+-- Строки могут быть любой длины; форматирование делает ruff.
+o.textwidth = 0
 
 -- Файлы подкачки
 vim.opt.directory:prepend(vim.env.HOME .. "/.local/share/nvim/swap//")
