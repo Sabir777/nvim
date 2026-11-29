@@ -139,4 +139,23 @@ vim.diagnostic.config({
   severity_sort = true,
 })
 
+---------------------------------------------------------------------------
+-- :Swap: удалить старые swap-файлы текущего файла (после recovery)
+---------------------------------------------------------------------------
+vim.api.nvim_create_user_command("Swap", function()
+  vim.cmd("write")
+  local dir = vim.fn.stdpath("state") .. "/swap"
+  if vim.fn.isdirectory(dir) == 0 then return end
+  local full = (vim.fn.expand("%:p"):gsub("/", "%%"))
+  local active = vim.fn.fnamemodify(vim.fn.swapname("%"), ":t")
+  for _, name in ipairs(vim.fn.readdir(dir)) do
+    if name ~= active
+      and name:sub(1, #full) == full
+      and name:sub(#full + 1):match("^%.sw.$") then
+      vim.fn.delete(dir .. "/" .. name)
+      print("Удалён swap: " .. name)
+    end
+  end
+end, {})
+
 return {}
