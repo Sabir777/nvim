@@ -31,7 +31,7 @@ o.scrolloff = 5
 o.cursorline = true
 
 -- Ширина строки
-o.textwidth = 120
+o.textwidth = 0
 
 -- Файлы подкачки
 vim.opt.directory:prepend(vim.env.HOME .. "/.local/share/nvim/swap//")
